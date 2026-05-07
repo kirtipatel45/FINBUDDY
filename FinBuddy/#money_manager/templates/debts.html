@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-balance-scale"></i> Debts & Credits</h2>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Add Debt/Credit</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_debt') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Type</label>
+                        <select class="form-control" name="type" required>
+                            <option value="debt">Debt (You owe)</option>
+                            <option value="credit">Credit (Others owe you)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <input type="text" class="form-control" name="description" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount</label>
+                        <input type="number" step="0.01" class="form-control" name="amount" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Due Date (Optional)</label>
+                        <input type="date" class="form-control" name="due_date">
+                    </div>
+                    <button type="submit" class="btn btn-danger">Add Record</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Debt & Credit Records</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for debt in debts %}
+                            <tr>
+                                <td>{{ debt.date_created }}</td>
+                                <td>
+                                    <span class="badge {% if debt.type == 'debt' %}bg-danger{% else %}bg-success{% endif %}">
+                                        {{ debt.type.title() }}
+                                    </span>
+                                </td>
+                                <td><strong>{{ debt.description }}</strong></td>
+                                <td class="{% if debt.type == 'debt' %}text-danger{% else %}text-success{% endif %}">
+                                    {% if debt.type == 'debt' %}-{% else %}+{% endif %}₹{{ "%.2f"|format(debt.amount) }}
+                                </td>
+                                <td>{{ debt.due_date or '-' }}</td>
+                                <td>
+                                    <span class="badge {% if debt.status == 'pending' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                        {{ debt.status.title() }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('edit_debt', id=debt.id) }}" class="btn btn-sm btn-warning me-1">Edit</a>
+                                    <a href="{{ url_for('delete_debt', id=debt.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                {% if debts %}
+                <div class="mt-3 p-3 bg-light rounded">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6>Total Debts: 
+                                <span class="text-danger">₹{{ "%.2f"|format(debts|selectattr('type', 'equalto', 'debt')|sum(attribute='amount')) }}</span>
+                            </h6>
+                        </div>
+                        <div class="col-md-4">
+                            <h6>Total Credits: 
+                                <span class="text-success">₹{{ "%.2f"|format(debts|selectattr('type', 'equalto', 'credit')|sum(attribute='amount')) }}</span>
+                            </h6>
+                        </div>
+                        <div class="col-md-4">
+                            {% set net_amount = debts|selectattr('type', 'equalto', 'credit')|sum(attribute='amount') - debts|selectattr('type', 'equalto', 'debt')|sum(attribute='amount') %}
+                            <h6>Net Position: 
+                                <span class="{% if net_amount >= 0 %}text-success{% else %}text-danger{% endif %}">
+                                    ₹{{ "%.2f"|format(net_amount) }}
+                                </span>
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

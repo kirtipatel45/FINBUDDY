@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💼 IPO Manager Pro Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .ipo-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            color: #666;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .ipo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .ipo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ipo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .ipo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .ipo-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-live {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-upcoming {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-closed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .ipo-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .ipo-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .ipo-company {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .ipo-details {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .ipo-details.show {
+            display: block;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .card-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .bank-tabs {
+            margin-top: 20px;
+        }
+
+        .bank-tab-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .bank-nav-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            color: #666;
+        }
+
+        .bank-nav-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .bank-tab-content {
+            display: none;
+        }
+
+        .bank-tab-content.active {
+            display: block;
+        }
+
+        .application-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .app-client {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .app-amount {
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .app-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .export-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .ipo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .action-bar, .export-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">💼 IPO Manager Pro</div>
+            <div class="stats-bar" id="statsBar">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <span id="totalClients">0</span> Clients
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span id="totalIpos">0</span> IPOs
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span id="totalApplications">0</span> Applications
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-rupee-sign"></i>
+                    ₹<span id="totalAmount">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showTab('ipos')">
+                <i class="fas fa-chart-line"></i> IPO Management
+            </div>
+            <div class="nav-tab" onclick="showTab('clients')">
+                <i class="fas fa-users"></i> Clients
+            </div>
+            <div class="nav-tab" onclick="showTab('banks')">
+                <i class="fas fa-university"></i> Banks
+            </div>
+            <div class="nav-tab" onclick="showTab('applications')">
+                <i class="fas fa-file-alt"></i> Applications
+            </div>
+            <div class="nav-tab" onclick="showTab('reports')">
+                <i class="fas fa-download"></i> Reports & Export
+            </div>
+        </div>
+
+        <!-- IPO Management Tab -->
+        <div id="ipos" class="tab-content active">
+            <div class="action-bar">
+                <button class="btn btn-primary" onclick="fetchIPOsFromAPI()">
+                    <i class="fas fa-download"></i> Fetch from API
+                </button>
+                <button class="btn btn-success" onclick="openIPOModal()">
+                    <i class="fas fa-plus"></i> Add IPO
+                </button>
+                <button class="btn btn-warning" onclick="editSelectedIPO()">
+                    <i class="fas fa-edit"></i> Edit IPO
+                </button>
+                <button class="btn btn-danger" onclick="deleteSelectedIPO()">
+                    <i class="fas fa-trash"></i> Delete IPO
+                </button>
+            </div>
+            
+            <div class="ipo-filters">
+                <button class="filter-btn active" onclick="filterIPOs('all')">All IPOs</button>
+                <button class="filter-btn" onclick="filterIPOs('live')">🔴 Live</button>
+                <button class="filter-btn" onclick="filterIPOs('upcoming')">⏰ Upcoming</button>
+                <button class="filter-btn" onclick="filterIPOs('closed')">✅ Closed</button>
+            </div>
+            <div id="ipoGrid" class="ipo-grid">
+                <div class="loading">Loading IPOs...</div>
+            </div>
+        </div>
+
+        <!-- Clients Tab -->
+        <div id="clients" class="tab-content">
+            <div class="action-bar">
+                <button class="btn btn-success" onclick="openClientModal()">
+                    <i class="fas fa-plus"></i> Add Client
+                </button>
+                <button class="btn btn-warning" onclick="editSelectedClient()">
+                    <i class="fas fa-edit"></i> Edit Client
+                </button>
+                <button class="btn btn-danger" onclick="deleteSelectedClient()">
+                    <i class="fas fa-trash"></i> Delete Client
+                </button>
+                <button class="btn btn-primary" onclick="exportClients()">
+                    <i class="fas fa-file-excel"></i> Export Excel
+                </button>
+            </div>
+            <div id="clientsTable" class="loading">Loading clients...</div>
+        </div>
+
+        <!-- Banks Tab -->
+        <div id="banks" class="tab-content">
+            <div class="bank-tabs">
+                <div class="bank-tab-nav">
+                    <button class="bank-nav-btn active" onclick="showBankTab('myBanks')">
+                        💳 My Banks
+                    </button>
+                    <button class="bank-nav-btn" onclick="showBankTab('clientBanks')">
+                        👥 Client Banks
+                    </button>
+                </div>
+                
+                <div id="myBanks" class="bank-tab-content active">
+                    <div class="action-bar">
+                        <button class="btn btn-success" onclick="openBankModal()">
+                            <i class="fas fa-plus"></i> Add Bank
+                        </button>
+                        <button class="btn btn-warning" onclick="editSelectedBank()">
+                            <i class="fas fa-edit"></i> Edit Bank
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteSelectedBank()">
+                            <i class="fas fa-trash"></i> Delete Bank
+                        </button>
+                        <button class="btn btn-primary" onclick="exportMyBanks()">
+                            <i class="fas fa-file-excel"></i> Export Excel
+                        </button>
+                    </div>
+                    <div id="myBanksTable" class="loading">Loading my banks...</div>
+                </div>
+                
+                <div id="clientBanks" class="bank-tab-content">
+                    <div id="clientBanksTable" class="loading">Loading client banks...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications Tab -->
+        <div id="applications" class="tab-content">
+            <div class="action-bar">
+                <button class="btn btn-primary" onclick="exportApplications()">
+                    <i class="fas fa-file-excel"></i> Export Applications
+                </button>
+            </div>
+            <div id="applicationsTable" class="loading">Loading applications...</div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="export-section">
+                <h3 style="margin-bottom: 20px; text-align: center;">📊 Export Options</h3>
+                <div class="export-buttons">
+                    <button class="btn btn-primary" onclick="exportClients()">
+                        <i class="fas fa-users"></i> Export Clients
+                    </button>
+                    <button class="btn btn-primary" onclick="exportApplications()">
+                        <i class="fas fa-file-alt"></i> Export Applications
+                    </button>
+                    <button class="btn btn-primary" onclick="exportMyBanks()">
+                        <i class="fas fa-university"></i> Export My Banks
+                    </button>
+                    <button class="btn btn-success" onclick="exportAll()">
+                        <i class="fas fa-download"></i> Export Complete Report
+                    </button>
+                    <button class="btn btn-warning" onclick="openExportFolder()">
+                        <i class="fas fa-folder-open"></i> Open Export Folder
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IPO Modal -->
+    <div id="ipoModal" class="modal">
+        <div class="modal-content">
+            <h3 id="ipoModalTitle">Add IPO</h3>
+            <form id="ipoForm">
+                <input type="hidden" id="ipoId">
+                <div class="form-group">
+                    <label class="form-label">IPO Name *</label>
+                    <input type="text" id="ipoName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Company *</label>
+                    <input type="text" id="ipoCompany" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Price Range</label>
+                    <input type="text" id="ipoPriceRange" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Lot Size</label>
+                    <input type="number" id="ipoLotSize" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Open Date</label>
+                    <input type="date" id="ipoOpenDate" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Close Date</label>
+                    <input type="date" id="ipoCloseDate" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select id="ipoStatus" class="form-input">
+                        <option value="upcoming">Upcoming</option>
+                        <option value="live">Live</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn btn-success">Save IPO</button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal('ipoModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Client Modal -->
+    <div id="clientModal" class="modal">
+        <div class="modal-content">
+            <h3 id="clientModalTitle">Add Client</h3>
+            <form id="clientForm">
+                <input type="hidden" id="clientId">
+                <div class="form-group">
+                    <label class="form-label">Name *</label>
+                    <input type="text" id="clientName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PAN No *</label>
+                    <input type="text" id="clientPan" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Bank Name</label>
+                    <input type="text" id="clientBankName" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Account No</label>
+                    <input type="text" id="clientAccNo" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">UPI ID</label>
+                    <input type="text" id="clientUpi" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Demat Account No</label>
+                    <input type="text" id="clientDemat" class="form-input">
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn btn-success">Save Client</button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal('clientModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bank Modal -->
+    <div id="bankModal" class="modal">
+        <div class="modal-content">
+            <h3 id="bankModalTitle">Add Bank</h3>
+            <form id="bankForm">
+                <input type="hidden" id="bankId">
+                <div class="form-group">
+                    <label class="form-label">Bank Name *</label>
+                    <input type="text" id="bankName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Account No *</label>
+                    <input type="text" id="bankAccNo" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">UPI ID</label>
+                    <input type="text" id="bankUpi" class="form-input">
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn btn-success">Save Bank</button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal('bankModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Apply IPO Modal -->
+    <div id="applyModal" class="modal">
+        <div class="modal-content">
+            <h3>🚀 Apply for IPO</h3>
+            <form id="applyForm">
+                <input type="hidden" id="selectedIpoId">
+                <div class="form-group">
+                    <label class="form-label">IPO Name</label>
+                    <input type="text" id="selectedIpoName" class="form-input" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select Client</label>
+                    <select id="clientSelect" class="form-input" required onchange="updateClientDetails()">
+                        <option value="">Select Client</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Bank Type</label>
+                    <select id="bankType" class="form-input" required onchange="updateBankOptions()">
+                        <option value="">Select Bank Type</option>
+                        <option value="Client Bank">Client Bank</option>
+                        <option value="My Bank">My Bank</option>
+                    </select>
+                </div>
+                <div class="form-group" id="bankSelectGroup" style="display: none;">
+                    <label class="form-label">Select Bank</label>
+                    <select id="bankSelect" class="form-input">
+                        <option value="">Select Bank</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">UPI ID</label>
+                    <input type="text" id="upiId" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Lot Quantity</label>
+                    <input type="number" id="lotQuantity" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount (₹)</label>
+                    <input type="number" id="amount" class="form-input" required>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn btn-success">Submit Application</button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal('applyModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- IPO Applications View Modal -->
+    <div id="applicationsModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 id="applicationsModalTitle">📊 IPO Applications</h3>
+                <button onclick="closeModal('applicationsModal')" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+            </div>
+            <div id="applicationsModalContent" class="ipo-applications-modal">
+                <div class="loading">Loading applications...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFilter = 'all';
+        let iposData = [];
+        let clientsData = [];
+        let myBanksData = [];
+        let selectedIPO = null;
+        let selectedClient = null;
+        let selectedBank = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStats();
+            loadIPOs();
+            loadClients();
+            loadMyBanks();
+        });
+
+        // Tab switching
+        function showTab(tabName) {
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+
+            if (tabName === 'applications') {
+                loadApplications();
+            } else if (tabName === 'banks') {
+                loadMyBanks();
+                setTimeout(() => loadClientBanks(), 100);
+            }
+        }
+
+        // Bank tab switching
+        function showBankTab(tabName) {
+            document.querySelectorAll('.bank-nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.bank-tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Load statistics
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const stats = await response.json();
+                
+                document.getElementById('totalClients').textContent = stats.total_clients;
+                document.getElementById('totalIpos').textContent = stats.total_ipos;
+                document.getElementById('totalApplications').textContent = stats.total_applications;
+                document.getElementById('totalAmount').textContent = stats.total_amount.toLocaleString();
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // IPO Management Functions
+        async function loadIPOs() {
+            try {
+                const response = await fetch('/api/ipos');
+                iposData = await response.json();
+                renderIPOs();
+            } catch (error) {
+                console.error('Error loading IPOs:', error);
+            }
+        }
+
+        function renderIPOs() {
+            const grid = document.getElementById('ipoGrid');
+            const filteredIPOs = currentFilter === 'all' ? iposData : iposData.filter(ipo => ipo.status === currentFilter);
+
+            if (filteredIPOs.length === 0) {
+                grid.innerHTML = '<div class="loading">No IPOs found</div>';
+                return;
+            }
+
+            grid.innerHTML = filteredIPOs.map(ipo => `
+                <div class="ipo-card" onclick="toggleIPODetails(${ipo.id}); selectIPO(${ipo.id})">
+                    <div class="ipo-status status-${ipo.status}">${ipo.status}</div>
+                    <div class="ipo-icon">${ipo.name.charAt(0)}</div>
+                    <div class="ipo-name">${ipo.name}</div>
+                    <div class="ipo-company">${ipo.company}</div>
+                    
+                    <div id="details-${ipo.id}" class="ipo-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Price Range:</span>
+                            <span class="detail-value">${ipo.price_range}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Lot Size:</span>
+                            <span class="detail-value">${ipo.lot_size}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Open Date:</span>
+                            <span class="detail-value">${ipo.open_date}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Close Date:</span>
+                            <span class="detail-value">${ipo.close_date}</span>
+                        </div>
+                        
+                        <div class="card-actions">
+                            ${ipo.status === 'live' ? `
+                                <button class="card-btn btn-success" onclick="openApplyModal(${ipo.id}, '${ipo.name}'); event.stopPropagation();">
+                                    🚀 Apply
+                                </button>
+                            ` : ''}
+                            <button class="card-btn btn-primary" onclick="viewIPOApplications(${ipo.id}, '${ipo.name}'); event.stopPropagation();">
+                                👁️ View Apps
+                            </button>
+                            <button class="card-btn btn-warning" onclick="exportIPOApplications(${ipo.id}); event.stopPropagation();">
+                                📊 Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectIPO(ipoId) {
+            selectedIPO = iposData.find(ipo => ipo.id === ipoId);
+        }
+
+        function toggleIPODetails(ipoId) {
+            const details = document.getElementById(`details-${ipoId}`);
+            details.classList.toggle('show');
+        }
+
+        function filterIPOs(status) {
+            currentFilter = status;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderIPOs();
+        }
+
+        async function fetchIPOsFromAPI() {
+            try {
+                const response = await fetch('/api/ipos/fetch-api', { method: 'POST' });
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert(`Fetched ${result.count} IPOs from API`);
+                    loadIPOs();
+                    loadStats();
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error fetching IPOs: ' + error.message);
+            }
+        }
+
+        function openIPOModal(editMode = false) {
+            document.getElementById('ipoModalTitle').textContent = editMode ? 'Edit IPO' : 'Add IPO';
+            
+            if (editMode && selectedIPO) {
+                document.getElementById('ipoId').value = selectedIPO.id;
+                document.getElementById('ipoName').value = selectedIPO.name;
+                document.getElementById('ipoCompany').value = selectedIPO.company;
+                document.getElementById('ipoPriceRange').value = selectedIPO.price_range;
+                document.getElementById('ipoLotSize').value = selectedIPO.lot_size;
+                document.getElementById('ipoOpenDate').value = selectedIPO.open_date;
+                document.getElementById('ipoCloseDate').value = selectedIPO.close_date;
+                document.getElementById('ipoStatus').value = selectedIPO.status;
+            } else {
+                document.getElementById('ipoForm').reset();
+                document.getElementById('ipoId').value = '';
+            }
+            
+            document.getElementById('ipoModal').style.display = 'block';
+        }
+
+        function editSelectedIPO() {
+            if (!selectedIPO) {
+                alert('Please select an IPO first by clicking on it');
+                return;
+            }
+            openIPOModal(true);
+        }
+
+        async function deleteSelectedIPO() {
+            if (!selectedIPO) {
+                alert('Please select an IPO first by clicking on it');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to delete this IPO?')) {
+                try {
+                    const response = await fetch(`/api/ipos/${selectedIPO.id}`, { method: 'DELETE' });
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        alert('IPO deleted successfully');
+                        loadIPOs();
+                        loadStats();
+                        selectedIPO = null;
+                    } else {
+                        alert('Error: ' + result.error);
+                    }
+                } catch (error) {
+                    alert('Error deleting IPO: ' + error.message);
+                }
+            }
+        }
+
+        // IPO Form Handler
+        document.getElementById('ipoForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('ipoName').value,
+                company: document.getElementById('ipoCompany').value,
+                price_range: document.getElementById('ipoPriceRange').value,
+                lot_size: parseInt(document.getElementById('ipoLotSize').value) || 0,
+                open_date: document.getElementById('ipoOpenDate').value,
+                close_date: document.getElementById('ipoCloseDate').value,
+                status: document.getElementById('ipoStatus').value
+            };
+
+            const ipoId = document.getElementById('ipoId').value;
+            const isEdit = ipoId !== '';
+            
+            try {
+                const response = await fetch(`/api/ipos${isEdit ? '/' + ipoId : ''}`, {
+                    method: isEdit ? 'PUT' : 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert(`IPO ${isEdit ? 'updated' : 'added'} successfully!`);
+                    closeModal('ipoModal');
+                    loadIPOs();
+                    loadStats();
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error saving IPO: ' + error.message);
+            }
+        });
+
+        // Client Management Functions
+        async function loadClients() {
+            try {
+                const response = await fetch('/api/clients');
+                clientsData = await response.json();
+                renderClients();
+                populateClientSelect();
+            } catch (error) {
+                console.error('Error loading clients:', error);
+            }
+        }
+
+        function renderClients() {
+            const container = document.getElementById('clientsTable');
+            
+            if (clientsData.length === 0) {
+                container.innerHTML = '<div class="loading">No clients found</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Select</th>
+                            <th>Name</th>
+                            <th>PAN No</th>
+                            <th>Bank Name</th>
+                            <th>Account No</th>
+                            <th>UPI ID</th>
+                            <th>Demat Acc No</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${clientsData.map(client => `
+                            <tr onclick="selectClient(${client.id})" style="cursor: pointer;">
+                                <td><input type="radio" name="clientSelect" value="${client.id}"></td>
+                                <td>${client.name}</td>
+                                <td>${client.pan_no}</td>
+                                <td>${client.bank_name || '-'}</td>
+                                <td>${client.acc_no || '-'}</td>
+                                <td>${client.upi_id || '-'}</td>
+                                <td>${client.demat_acc_no || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function selectClient(clientId) {
+            selectedClient = clientsData.find(client => client.id === clientId);
+            document.querySelector(`input[value="${clientId}"]`).checked = true;
+        }
+
+        function openClientModal(editMode = false) {
+            document.getElementById('clientModalTitle').textContent = editMode ? 'Edit Client' : 'Add Client';
+            
+            if (editMode && selectedClient) {
+                document.getElementById('clientId').value = selectedClient.id;
+                document.getElementById('clientName').value = selectedClient.name;
+                document.getElementById('clientPan').value = selectedClient.pan_no;
+                document.getElementById('clientBankName').value = selectedClient.bank_name || '';
+                document.getElementById('clientAccNo').value = selectedClient.acc_no || '';
+                document.getElementById('clientUpi').value = selectedClient.upi_id || '';
+                document.getElementById('clientDemat').value = selectedClient.demat_acc_no || '';
+            } else {
+                document.getElementById('clientForm').reset();
+                document.getElementById('clientId').value = '';
+            }
+            
+            document.getElementById('clientModal').style.display = 'block';
+        }
+
+        function editSelectedClient() {
+            if (!selectedClient) {
+                alert('Please select a client first by clicking on it');
+                return;
+            }
+            openClientModal(true);
+        }
+
+        async function deleteSelectedClient() {
+            if (!selectedClient) {
+                alert('Please select a client first by clicking on it');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to delete this client?')) {
+                try {
+                    const response = await fetch(`/api/clients/${selectedClient.id}`, { method: 'DELETE' });
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        alert('Client deleted successfully');
+                        loadClients();
+                        loadStats();
+                        selectedClient = null;
+                    } else {
+                        alert('Error: ' + result.error);
+                    }
+                } catch (error) {
+                    alert('Error deleting client: ' + error.message);
+                }
+            }
+        }
+
+        // Client Form Handler
+        document.getElementById('clientForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('clientName').value,
+                pan_no: document.getElementById('clientPan').value,
+                bank_name: document.getElementById('clientBankName').value,
+                acc_no: document.getElementById('clientAccNo').value,
+                upi_id: document.getElementById('clientUpi').value,
+                demat_acc_no: document.getElementById('clientDemat').value
+            };
+
+            const clientId = document.getElementById('clientId').value;
+            const isEdit = clientId !== '';
+            
+            try {
+                const response = await fetch(`/api/clients${isEdit ? '/' + clientId : ''}`, {
+                    method: isEdit ? 'PUT' : 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert(`Client ${isEdit ? 'updated' : 'added'} successfully!`);
+                    closeModal('clientModal');
+                    loadClients();
+                    loadStats();
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error saving client: ' + error.message);
+            }
+        });
+
+        // Bank Management Functions
+        async function loadMyBanks() {
+            try {
+                const response = await fetch('/api/my-banks');
+                myBanksData = await response.json();
+                renderMyBanks();
+            } catch (error) {
+                console.error('Error loading my banks:', error);
+            }
+        }
+
+        function renderMyBanks() {
+            const container = document.getElementById('myBanksTable');
+            
+            if (myBanksData.length === 0) {
+                container.innerHTML = '<div class="loading">No banks found</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Select</th>
+                            <th>Bank Name</th>
+                            <th>Account No</th>
+                            <th>UPI ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${myBanksData.map(bank => `
+                            <tr onclick="selectBank(${bank.id})" style="cursor: pointer;">
+                                <td><input type="radio" name="bankSelect" value="${bank.id}"></td>
+                                <td>${bank.bank_name}</td>
+                                <td>${bank.acc_no}</td>
+                                <td>${bank.upi_id || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function selectBank(bankId) {
+            selectedBank = myBanksData.find(bank => bank.id === bankId);
+            document.querySelector(`input[name="bankSelect"][value="${bankId}"]`).checked = true;
+        }
+
+        function loadClientBanks() {
+            const clientsWithBanks = clientsData.filter(client => client.bank_name);
+            renderClientBanks(clientsWithBanks);
+        }
+
+        function renderClientBanks(clientsWithBanks) {
+            const container = document.getElementById('clientBanksTable');
+            
+            if (clientsWithBanks.length === 0) {
+                container.innerHTML = '<div class="loading">No client banks found</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Client Name</th>
+                            <th>PAN No</th>
+                            <th>Bank Name</th>
+                            <th>Account No</th>
+                            <th>UPI ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${clientsWithBanks.map(client => `
+                            <tr>
+                                <td>${client.name}</td>
+                                <td>${client.pan_no}</td>
+                                <td>${client.bank_name}</td>
+                                <td>${client.acc_no || '-'}</td>
+                                <td>${client.upi_id || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function openBankModal(editMode = false) {
+            document.getElementById('bankModalTitle').textContent = editMode ? 'Edit Bank' : 'Add Bank';
+            
+            if (editMode && selectedBank) {
+                document.getElementById('bankId').value = selectedBank.id;
+                document.getElementById('bankName').value = selectedBank.bank_name;
+                document.getElementById('bankAccNo').value = selectedBank.acc_no;
+                document.getElementById('bankUpi').value = selectedBank.upi_id || '';
+            } else {
+                document.getElementById('bankForm').reset();
+                document.getElementById('bankId').value = '';
+            }
+            
+            document.getElementById('bankModal').style.display = 'block';
+        }
+
+        function editSelectedBank() {
+            if (!selectedBank) {
+                alert('Please select a bank first by clicking on it');
+                return;
+            }
+            openBankModal(true);
+        }
+
+        async function deleteSelectedBank() {
+            if (!selectedBank) {
+                alert('Please select a bank first by clicking on it');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to delete this bank?')) {
+                try {
+                    const response = await fetch(`/api/my-banks/${selectedBank.id}`, { method: 'DELETE' });
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        alert('Bank deleted successfully');
+                        loadMyBanks();
+                        selectedBank = null;
+                    } else {
+                        alert('Error: ' + result.error);
+                    }
+                } catch (error) {
+                    alert('Error deleting bank: ' + error.message);
+                }
+            }
+        }
+
+        // Bank Form Handler
+        document.getElementById('bankForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                bank_name: document.getElementById('bankName').value,
+                acc_no: document.getElementById('bankAccNo').value,
+                upi_id: document.getElementById('bankUpi').value
+            };
+
+            const bankId = document.getElementById('bankId').value;
+            const isEdit = bankId !== '';
+            
+            try {
+                const response = await fetch(`/api/my-banks${isEdit ? '/' + bankId : ''}`, {
+                    method: isEdit ? 'PUT' : 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert(`Bank ${isEdit ? 'updated' : 'added'} successfully!`);
+                    closeModal('bankModal');
+                    loadMyBanks();
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error saving bank: ' + error.message);
+            }
+        });
+
+        // Application Functions
+        async function loadApplications() {
+            try {
+                const response = await fetch('/api/applications');
+                const applications = await response.json();
+                renderApplications(applications);
+            } catch (error) {
+                console.error('Error loading applications:', error);
+            }
+        }
+
+        function renderApplications(applications) {
+            const container = document.getElementById('applicationsTable');
+            
+            if (applications.length === 0) {
+                container.innerHTML = '<div class="loading">No applications found</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>IPO Name</th>
+                            <th>Client Name</th>
+                            <th>Bank Type</th>
+                            <th>UPI ID</th>
+                            <th>Lots</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${applications.map(app => `
+                            <tr>
+                                <td>${app.ipo_name}</td>
+                                <td>${app.client_name}</td>
+                                <td>${app.bank_type}</td>
+                                <td>${app.upi_id}</td>
+                                <td>${app.lot_quantity}</td>
+                                <td>₹${app.amount.toLocaleString()}</td>
+                                <td><span class="status-${app.status}">${app.status}</span></td>
+                                <td>${app.date.split(' ')[0]}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function populateClientSelect() {
+            const select = document.getElementById('clientSelect');
+            select.innerHTML = '<option value="">Select Client</option>' +
+                clientsData.map(client => `<option value="${client.id}">${client.name} (${client.pan_no})</option>`).join('');
+        }
+
+        function openApplyModal(ipoId, ipoName) {
+            document.getElementById('selectedIpoId').value = ipoId;
+            document.getElementById('selectedIpoName').value = ipoName;
+            document.getElementById('applyModal').style.display = 'block';
+        }
+
+        function updateClientDetails() {
+            const clientId = document.getElementById('clientSelect').value;
+            if (clientId) {
+                const client = clientsData.find(c => c.id == clientId);
+                if (client && client.upi_id) {
+                    document.getElementById('upiId').value = client.upi_id;
+                }
+            }
+        }
+
+        function updateBankOptions() {
+            const bankType = document.getElementById('bankType').value;
+            const bankSelectGroup = document.getElementById('bankSelectGroup');
+            const bankSelect = document.getElementById('bankSelect');
+            
+            if (bankType === 'Client Bank') {
+                const clientId = document.getElementById('clientSelect').value;
+                if (clientId) {
+                    const client = clientsData.find(c => c.id == clientId);
+                    if (client && client.bank_name) {
+                        bankSelect.innerHTML = `<option value="${client.id}">${client.bank_name} - ${client.acc_no}</option>`;
+                        bankSelectGroup.style.display = 'block';
+                    } else {
+                        alert('Selected client has no bank details');
+                        bankSelectGroup.style.display = 'none';
+                    }
+                } else {
+                    alert('Please select a client first');
+                }
+            } else if (bankType === 'My Bank') {
+                bankSelect.innerHTML = '<option value="">Select Bank</option>' +
+                    myBanksData.map(bank => `<option value="${bank.id}">${bank.bank_name} - ${bank.acc_no}</option>`).join('');
+                bankSelectGroup.style.display = 'block';
+            } else {
+                bankSelectGroup.style.display = 'none';
+            }
+        }
+
+        // Apply Form Handler
+        document.getElementById('applyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                ipo_id: parseInt(document.getElementById('selectedIpoId').value),
+                client_id: parseInt(document.getElementById('clientSelect').value),
+                bank_type: document.getElementById('bankType').value,
+                upi_id: document.getElementById('upiId').value,
+                lot_quantity: parseInt(document.getElementById('lotQuantity').value),
+                amount: parseFloat(document.getElementById('amount').value)
+            };
+
+            try {
+                const response = await fetch('/api/apply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('Application submitted successfully!');
+                    closeModal('applyModal');
+                    loadStats();
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error submitting application: ' + error.message);
+            }
+        });
+
+        // View IPO applications
+        async function viewIPOApplications(ipoId, ipoName) {
+            try {
+                const response = await fetch(`/api/ipo/${ipoId}/applications`);
+                const applications = await response.json();
+                
+                document.getElementById('applicationsModalTitle').textContent = `📊 ${ipoName} - Applications`;
+                
+                const container = document.getElementById('applicationsModalContent');
+                
+                if (applications.length === 0) {
+                    container.innerHTML = '<div class="loading">No applications found for this IPO</div>';
+                } else {
+                    container.innerHTML = applications.map(app => `
+                        <div class="application-card">
+                            <div class="app-header">
+                                <span class="app-client">👤 ${app.client_name}</span>
+                                <span class="app-amount">💰 ₹${app.amount.toLocaleString()}</span>
+                            </div>
+                            <div class="app-details">
+                                <div><strong>Lots:</strong> ${app.lot_quantity}</div>
+                                <div><strong>Bank:</strong> ${app.bank_type}</div>
+                                <div><strong>UPI:</strong> ${app.upi_id}</div>
+                                <div><strong>Status:</strong> <span class="status-${app.status}">${app.status}</span></div>
+                                <div><strong>Date:</strong> ${app.date.split(' ')[0]}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                
+                document.getElementById('applicationsModal').style.display = 'block';
+            } catch (error) {
+                alert('Error loading applications: ' + error.message);
+            }
+        }
+
+        // Export Functions
+        async function exportIPOApplications(ipoId) {
+            try {
+                const response = await fetch(`/api/export/ipo/${ipoId}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('Export successful: ' + result.message);
+                } else {
+                    alert('Export failed: ' + result.message);
+                }
+            } catch (error) {
+                alert('Export error: ' + error.message);
+            }
+        }
+
+        async function exportClients() {
+            try {
+                const response = await fetch('/api/export/clients');
+                const result = await response.json();
+                alert(result.success ? 'Export successful: ' + result.message : 'Export failed: ' + result.message);
+            } catch (error) {
+                alert('Export error: ' + error.message);
+            }
+        }
+
+        async function exportApplications() {
+            try {
+                const response = await fetch('/api/export/applications');
+                const result = await response.json();
+                alert(result.success ? 'Export successful: ' + result.message : 'Export failed: ' + result.message);
+            } catch (error) {
+                alert('Export error: ' + error.message);
+            }
+        }
+
+        async function exportMyBanks() {
+            try {
+                const response = await fetch('/api/export/my-banks');
+                const result = await response.json();
+                alert(result.success ? 'Export successful: ' + result.message : 'Export failed: ' + result.message);
+            } catch (error) {
+                alert('Export error: ' + error.message);
+            }
+        }
+
+        async function exportAll() {
+            try {
+                const response = await fetch('/api/export/all');
+                const result = await response.json();
+                alert(result.success ? 'Export successful: ' + result.message : 'Export failed: ' + result.message);
+            } catch (error) {
+                alert('Export error: ' + error.message);
+            }
+        }
+
+        async function openExportFolder() {
+            try {
+                const response = await fetch('/api/export-folder');
+                const result = await response.json();
+                if (result.success) {
+                    alert('Export folder: ' + result.path);
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        // Modal Functions
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            if (modalId === 'applyModal') {
+                document.getElementById('applyForm').reset();
+                document.getElementById('bankSelectGroup').style.display = 'none';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = ['ipoModal', 'clientModal', 'bankModal', 'applyModal', 'applicationsModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    closeModal(modalId);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

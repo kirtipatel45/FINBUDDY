@@ -1,0 +1,6 @@
+input_dir: "input"
+output_dir: "output"
+reference_images:
+  - "reference/ref.jpg"
+  - "reference/ref1.jpg"
+matching_threshold: 0.8

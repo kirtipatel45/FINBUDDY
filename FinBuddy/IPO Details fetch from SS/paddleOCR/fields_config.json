@@ -1,0 +1,34 @@
+{
+  "AngelOne": {
+    "application_id": {
+      "regex": "920\\d{6}"
+    },
+    "upi_id": {
+      "keywords": ["UPI", "UPI ID", "Virtual ID"]
+    }
+  },
+  "Groww": {
+    "application_id": {
+      "regex": "GROWW[A-Z0-9]{10}"
+    },
+    "upi_id": {
+      "keywords": ["UPI", "Handle", "Virtual Payment Address"]
+    }
+  },
+  "Upstox": {
+    "application_id": {
+      "regex": "[A-Z0-9]{10,16}"
+    },
+    "upi_id": {
+      "keywords": ["UPI", "VPA"]
+    }
+  },
+  "Narada": {
+    "application_id": {
+      "regex": "NRD\\d{13}"
+    },
+    "upi_id": {
+      "keywords": ["UPI", "Virtual ID"]
+    }
+  }
+}

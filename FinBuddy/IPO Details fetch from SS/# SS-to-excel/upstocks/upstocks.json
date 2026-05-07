@@ -1,0 +1,18 @@
+{
+    "fields": {
+        "Application ID": [
+            "Application no.",
+            "Application ID",
+            "application no",
+            "application id",
+            "number"
+        ],
+        "UPI ID": [
+            "UPI address",
+            "UPI ID",
+            "upi",
+            "upi id",
+            "upi address"
+        ]
+    }
+}

@@ -1,0 +1,12 @@
+IPO_Cropper/
+│
+├── input/                 ← Place raw screenshots here
+├── output/                ← Cropped output images
+├── reference/             ← Store template(s): ref_light.jpg, ref_dark.jpg
+│
+├── cropper.py             ← Main runner script
+├── config.yaml            ← Paths and matching threshold
+│
+└── utils/
+    ├── detector.py        ← Matching logic (multi-template)
+    └── preprocessor.py    ← Optional cleanup

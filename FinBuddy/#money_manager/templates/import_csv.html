@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Import CSV - Money Manager</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="file"] { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        button { background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #007bff; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        .info { background-color: #e7f3ff; padding: 15px; border-radius: 4px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+        
+        <h1>Import CSV Data</h1>
+        
+        <div class="info">
+            <h3>Import {{ table_name.title() }} Data</h3>
+            <p>Upload a CSV file to import data. Make sure your CSV file has the correct column structure.</p>
+        </div>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="file">Select CSV File:</label>
+                <input type="file" id="file" name="file" accept=".csv" required>
+            </div>
+            
+            <button type="submit">Import Data</button>
+        </form>
+        
+        <div style="margin-top: 30px;">
+            <h3>CSV Format Requirements:</h3>
+            <ul>
+                {% if table_name == 'khatabook' %}
+                <li>Columns: id, friend_name, amount, category, transaction_type, date_created, description</li>
+                {% elif table_name == 'banks' %}
+                <li>Columns: id, bank_name, account_type, balance, last_updated</li>
+                {% elif table_name == 'demat' %}
+                <li>Columns: id, stock_name, quantity, current_price, total_value, last_updated</li>
+                {% endif %}
+                <li>First row should contain column headers</li>
+                <li>ID column will be ignored (auto-generated)</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

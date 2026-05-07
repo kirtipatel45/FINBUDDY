@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-book"></i> Khatabook - Loans to Friends</h2>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Add New Transaction</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_khatabook') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Friend Name</label>
+                        <input type="text" class="form-control" name="friend_name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount</label>
+                        <input type="number" step="0.01" class="form-control" name="amount" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" name="category" required>
+                            <option value="general">General</option>
+                            <option value="roomies">Roomies</option>
+                            <option value="night_out">Night Out</option>
+                            <option value="food">Food</option>
+                            <option value="travel">Travel</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Transaction Type</label>
+                        <select class="form-control" name="transaction_type" required>
+                            <option value="lent">Money Lent (You gave)</option>
+                            <option value="borrowed">Money Borrowed (You received)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" name="description" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Transaction</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Transaction History</h5>
+            </div>
+            <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                {% if transactions %}
+                    {% for transaction in transactions %}
+                    <div class="border-bottom pb-2 mb-2">
+                        <div class="d-flex justify-content-between">
+                            <strong>{{ transaction.friend_name }}</strong>
+                            <span class="badge {% if transaction.transaction_type == 'lent' %}bg-success{% else %}bg-warning{% endif %}">
+                                {% if transaction.transaction_type == 'lent' %}+{% else %}-{% endif %}₹{{ "%.2f"|format(transaction.amount) }}
+                            </span>
+                        </div>
+                        <small class="text-muted">{{ transaction.category.title() }} | {{ transaction.date_created }}</small>
+                        {% if transaction.description %}
+                        <div><small>{{ transaction.description }}</small></div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No transactions yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>All Transactions</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Friend</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transaction in transactions %}
+                            <tr>
+                                <td>{{ transaction.date_created }}</td>
+                                <td>{{ transaction.friend_name }}</td>
+                                <td><span class="badge bg-secondary">{{ transaction.category.title() }}</span></td>
+                                <td>
+                                    <span class="badge {% if transaction.transaction_type == 'lent' %}bg-success{% else %}bg-warning{% endif %}">
+                                        {{ transaction.transaction_type.title() }}
+                                    </span>
+                                </td>
+                                <td class="{% if transaction.transaction_type == 'lent' %}text-success{% else %}text-danger{% endif %}">
+                                    {% if transaction.transaction_type == 'lent' %}+{% else %}-{% endif %}₹{{ "%.2f"|format(transaction.amount) }}
+                                </td>
+                                <td>{{ transaction.description or '-' }}</td>
+                                <td>
+                                    <a href="{{ url_for('edit_khatabook', id=transaction.id) }}" class="btn btn-sm btn-warning me-1">Edit</a>
+                                    <a href="{{ url_for('delete_khatabook', id=transaction.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

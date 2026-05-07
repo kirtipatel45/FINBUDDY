@@ -1,0 +1,30 @@
+Date: 1/9/2025
+Time: 18:26
+Phone Number: +919687491734
+Image: C:/Users/15ind/OneDrive/Desktop/CLG prj/CLG Projects/3. FinBuddy/project/app/aut_whtspp_msg/invoices\1.jpg
+Caption: Dear raju,Thank you for your purchase! Please find your invoice attached.Best regards,FinBuddy Team
+--------------------
+Date: 1/9/2025
+Time: 18:26
+Phone Number: +919824351381
+Image: C:/Users/15ind/OneDrive/Desktop/CLG prj/CLG Projects/3. FinBuddy/project/app/aut_whtspp_msg/invoices\2.jpg
+Caption: Dear kirti,Thank you for your purchase! Please find your invoice attached.Best regards,FinBuddy Team
+--------------------
+Date: 1/9/2025
+Time: 18:27
+Phone Number: +919106719700
+Image: C:/Users/15ind/OneDrive/Desktop/CLG prj/CLG Projects/3. FinBuddy/project/app/aut_whtspp_msg/invoices\3.jpg
+Caption: Dear meet,Thank you for your purchase! Please find your invoice attached.Best regards,FinBuddy Team
+--------------------
+Date: 1/9/2025
+Time: 18:28
+Phone Number: +919825195351
+Image: C:/Users/15ind/OneDrive/Desktop/CLG prj/CLG Projects/3. FinBuddy/project/app/aut_whtspp_msg/invoices\4.jpg
+Caption: Dear simu,Thank you for your purchase! Please find your invoice attached.Best regards,FinBuddy Team
+--------------------
+Date: 1/9/2025
+Time: 18:28
+Phone Number: +917486864109
+Image: C:/Users/15ind/OneDrive/Desktop/CLG prj/CLG Projects/3. FinBuddy/project/app/aut_whtspp_msg/invoices\5.jpg
+Caption: Dear ca,Thank you for your purchase! Please find your invoice attached.Best regards,FinBuddy Team
+--------------------

@@ -1,0 +1,85 @@
+app : mail
+pass : uqbo vemt pdfr bbum
+mail id : ashishstakes1@gmail.com
+
+
+🔐 How to Generate App Password (Step-by-Step):
+Login to your Gmail account
+
+Go to: https://myaccount.google.com/security
+
+Scroll to “Signing in to Google”
+
+Make sure 2-Step Verification is turned ON
+
+Now click “App Passwords”
+(It appears only after 2-step is enabled)
+
+Select:
+
+App → “Mail”
+
+Device → “Windows Computer” (or anything)
+
+Click Generate
+
+Copy the 16-character App Password (no spaces)
+
+Paste this in your GUI → App Password field
+
+------------------------------------------------------------
+
+
+🔐 Step-by-Step: Gmail App Password Kaise Banaye (2025)
+✅ Step 1: Login to your Gmail account
+Login kar jaa: https://myaccount.google.com
+
+✅ Step 2: Security section me jaa
+Click: "Security" tab (Left side menu)
+
+Ya directly open: https://myaccount.google.com/security
+
+✅ Step 3: “Signing in to Google” section
+Wahan tu dekh lega:
+
+✅ Password
+
+✅ 2-Step Verification
+
+❌ App passwords (ye tab dikhega jab 2-step on hoga)
+
+✅ Step 4: Turn ON 2-Step Verification
+Agar already 2-Step Verification OFF hai, to:
+
+Uspe click kar
+
+Setup complete kar (mobile number ya prompt enable kar)
+
+✅ Step 5: Enable “App passwords”
+2-Step ON hone ke baad hi niche App Passwords ka option dikhega
+
+Click:
+🔗 https://myaccount.google.com/apppasswords
+
+✅ Step 6: Generate App Password
+Wahan tu select kare:
+
+App: Mail
+
+Device: Windows Computer (ya kuch bhi chalega)
+
+Click Generate
+
+✅ Step 7: Copy 16-digit password
+Google tujhe ek aisa password dega:
+
+nginx
+Copy
+Edit
+abcd efgh ijkl mnop
+Use tu GUI app me App Password field me bina space paste kare:
+
+nginx
+Copy
+Edit
+abcdefghijklmnop

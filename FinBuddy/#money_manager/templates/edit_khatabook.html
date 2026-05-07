@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-edit"></i> Edit Khatabook Transaction</h2>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Edit Transaction</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Friend Name</label>
+                        <input type="text" class="form-control" name="friend_name" value="{{ transaction.friend_name }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount</label>
+                        <input type="number" step="0.01" class="form-control" name="amount" value="{{ transaction.amount }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" name="category" required>
+                            <option value="general" {% if transaction.category == 'general' %}selected{% endif %}>General</option>
+                            <option value="roomies" {% if transaction.category == 'roomies' %}selected{% endif %}>Roomies</option>
+                            <option value="night_out" {% if transaction.category == 'night_out' %}selected{% endif %}>Night Out</option>
+                            <option value="food" {% if transaction.category == 'food' %}selected{% endif %}>Food</option>
+                            <option value="travel" {% if transaction.category == 'travel' %}selected{% endif %}>Travel</option>
+                            <option value="other" {% if transaction.category == 'other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Transaction Type</label>
+                        <select class="form-control" name="transaction_type" required>
+                            <option value="lent" {% if transaction.transaction_type == 'lent' %}selected{% endif %}>Money Lent (You gave)</option>
+                            <option value="borrowed" {% if transaction.transaction_type == 'borrowed' %}selected{% endif %}>Money Borrowed (You received)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" name="description" rows="2">{{ transaction.description or '' }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Update Transaction</button>
+                    <a href="{{ url_for('khatabook') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
